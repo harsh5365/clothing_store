@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useProductSearch } from '../../hooks/useProductSearch';
 import SearchBar from '../../components/SearchBar';
 import FilterPanel from '../../components/FilterPanel';
@@ -8,6 +8,14 @@ import FilterTags from '../../components/FilterTags';
 import ProductGrid from '../../components/ProductGrid';
 
 export default function ProductsPage() {
+  return (
+    <Suspense fallback={null}>
+      <ProductsContent />
+    </Suspense>
+  );
+}
+
+function ProductsContent() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
