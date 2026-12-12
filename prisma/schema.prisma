@@ -6,7 +6,7 @@ generator client {
 }
 
 datasource db {
-  provider = env("DATABASE_PROVIDER", "mysql"),
+  provider = env("DATABASE_PROVIDER", "mysql")
   url      = env("DATABASE_URL")
 }
 
